@@ -1,0 +1,12 @@
+{
+  "appId": "com.retro.silkworm",
+  "appName": "Silkworm Retro",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#0a0814",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": true
+  }
+}

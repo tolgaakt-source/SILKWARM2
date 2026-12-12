@@ -1,0 +1,19 @@
+{
+  "name": "silkworm-retro-android",
+  "version": "1.0.0",
+  "description": "Amiga 500 Silkworm ilhamlı retro 2D shoot 'em up (HTML5 + Capacitor Android)",
+  "private": true,
+  "scripts": {
+    "start": "npx serve www -l 3000",
+    "cap:init": "npx cap add android",
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2"
+  }
+}
