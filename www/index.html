@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#120924" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>SILKWORM RETRO — Amiga 500 Tribute</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Game Canvas Container -->
+    <div id="stage-wrap">
+      <canvas id="game-canvas" width="480" height="270"></canvas>
+      <div id="crt-overlay" class="active"></div>
+    </div>
+
+    <!-- Top-Right Quick Utility Buttons (during gameplay) -->
+    <div id="hud-actions" class="hidden">
+      <button id="btn-autofire" class="hud-pill" title="Oto-Ateş Aç/Kapat">OTO: AÇIK</button>
+      <button id="btn-mute" class="hud-pill" title="Ses Aç/Kapat">🔊</button>
+      <button id="btn-pause" class="hud-pill" title="Duraklat">⏸</button>
+    </div>
+
+    <!-- Android Touch Controls Overlay -->
+    <div id="touch-controls" class="hidden">
+      <div id="joy-zone" aria-label="Hareket Kontrolü">
+        <div id="joy-base">
+          <div id="joy-knob"></div>
+        </div>
+      </div>
+
+      <div id="action-zone">
+        <button id="btn-bomb" class="touch-btn btn-bomb" aria-label="Akıllı Bomba">
+          <span class="btn-icon">☢</span>
+          <span class="btn-lbl">BOMBA</span>
+        </button>
+        <button id="btn-special" class="touch-btn btn-special" aria-label="Zıpla veya Roket">
+          <span class="btn-icon" id="special-icon">▲</span>
+          <span class="btn-lbl" id="special-lbl">ZIPLA</span>
+        </button>
+        <button id="btn-fire" class="touch-btn btn-fire" aria-label="Ateş Et">
+          <span class="btn-icon">✦</span>
+          <span class="btn-lbl">ATEŞ</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Start / Title Menu Overlay -->
+    <div id="menu-overlay" class="overlay">
+      <div class="menu-card">
+        <div class="amiga-badge">AMIGA 500 TRIBUTE • 16-BIT EDITION</div>
+        <h1 class="game-title">SILKWORM<span>RETRO</span></h1>
+        <p class="subtitle">Helikopter veya Jip seç — düşman hattını yar!</p>
+
+        <div class="vehicle-grid">
+          <button class="vehicle-card selected" data-vehicle="chopper" id="pick-chopper">
+            <div class="veh-preview">
+              <canvas id="preview-chopper" width="72" height="44"></canvas>
+            </div>
+            <div class="veh-info">
+              <div class="veh-name">H-89 HELİKOPTER</div>
+              <div class="veh-desc">Serbest uçuş • Çift yönlü top • Hava-yer roketi</div>
+            </div>
+          </button>
+
+          <button class="vehicle-card" data-vehicle="jeep" id="pick-jeep">
+            <div class="veh-preview">
+              <canvas id="preview-jeep" width="72" height="44"></canvas>
+            </div>
+            <div class="veh-info">
+              <div class="veh-name">J-89 ZIRHLI JİP</div>
+              <div class="veh-desc">Hızlı kara aracı • Zıplama • Uçaksavar taret</div>
+            </div>
+          </button>
+        </div>
+
+        <div class="options-row">
+          <button id="opt-coop" class="opt-chip active">🤝 AI Ortak: AÇIK</button>
+          <button id="opt-autofire" class="opt-chip active">🔥 Oto-Ateş: AÇIK</button>
+          <button id="opt-crt" class="opt-chip active">📺 CRT Efekt: AÇIK</button>
+          <button id="opt-touch" class="opt-chip">📱 Dokunmatik: OTO</button>
+        </div>
+
+        <div class="menu-footer">
+          <div class="highscore-box">EN YÜKSEK SKOR: <strong id="menu-highscore">000000</strong></div>
+          <button id="btn-start" class="btn-primary">▶ GÖREVE BAŞLA</button>
+        </div>
+
+        <div class="controls-hint">
+          <span><b>Klavye:</b> WASD / Yön Tuşları • <b>Boşluk / Z:</b> Ateş • <b>X / Shift:</b> Zıpla / Roket • <b>C:</b> Akıllı Bomba</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="pause-overlay" class="overlay hidden">
+      <div class="modal-card">
+        <h2>OYUN DURAKLATILDI</h2>
+        <div class="modal-btns">
+          <button id="btn-resume" class="btn-primary">▶ DEVAM ET</button>
+          <button id="btn-restart-pause" class="btn-secondary">↻ YENİDEN BAŞLA</button>
+          <button id="btn-menu-pause" class="btn-secondary">⌂ ANA MENÜ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="gameover-overlay" class="overlay hidden">
+      <div class="modal-card">
+        <div class="amiga-badge danger">GÖREV SONA ERDİ</div>
+        <h2 class="go-title">GAME OVER</h2>
+        <div class="stats-grid">
+          <div class="stat-item"><span>SKOR</span><strong id="go-score">0</strong></div>
+          <div class="stat-item"><span>REKOR</span><strong id="go-high">0</strong></div>
+          <div class="stat-item"><span>BÖLÜM</span><strong id="go-stage">1</strong></div>
+          <div class="stat-item"><span>İMHA</span><strong id="go-kills">0</strong></div>
+        </div>
+        <div class="modal-btns">
+          <button id="btn-retry" class="btn-primary">↻ TEKRAR DENE</button>
+          <button id="btn-menu-go" class="btn-secondary">⌂ ARAÇ DEĞİŞTİR</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rotate Device Hint (Portrait mobile only) -->
+    <div id="rotate-hint" class="hidden">
+      <div class="rotate-box">
+        <div class="rotate-icon">📱↻</div>
+        <p>En iyi <b>Silkworm</b> deneyimi için telefonunu <b>yatay</b> çevir!</p>
+        <button id="btn-dismiss-rotate" class="opt-chip">Dikey devam et</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

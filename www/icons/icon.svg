@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#140b2d"/>
+      <stop offset="55%" stop-color="#5a1e4a"/>
+      <stop offset="80%" stop-color="#d85b2c"/>
+      <stop offset="100%" stop-color="#2c1c14"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#sky)"/>
+  <!-- Rotor -->
+  <rect x="92" y="138" width="320" height="14" rx="7" fill="#d8e6f2"/>
+  <rect x="236" y="148" width="24" height="32" fill="#9fb2c2"/>
+  <!-- Chopper body -->
+  <path d="M120 220 L185 180 L315 180 L368 225 L350 264 L165 264 Z" fill="#3a7d44" stroke="#18381d" stroke-width="10"/>
+  <!-- Cockpit -->
+  <path d="M275 188 L335 196 L354 228 L275 228 Z" fill="#6fe3ff"/>
+  <!-- Tail -->
+  <rect x="74" y="218" width="90" height="22" rx="6" fill="#2d6336"/>
+  <rect x="64" y="188" width="22" height="58" rx="6" fill="#4f9d59"/>
+  <!-- Skids -->
+  <rect x="195" y="264" width="14" height="28" fill="#8899a6"/>
+  <rect x="295" y="264" width="14" height="28" fill="#8899a6"/>
+  <rect x="165" y="286" width="180" height="14" rx="7" fill="#cbd7e0"/>
+  <!-- Ground + Jeep silhouette -->
+  <rect x="0" y="392" width="512" height="120" fill="#2c1c14"/>
+  <rect x="148" y="346" width="148" height="44" rx="8" fill="#c98e27" stroke="#5c3c09" stroke-width="8"/>
+  <rect x="180" y="324" width="76" height="28" rx="4" fill="#e6b041"/>
+  <rect x="252" y="328" width="60" height="12" rx="4" fill="#d8e6f2"/>
+  <circle cx="182" cy="396" r="24" fill="#181818" stroke="#7d8c99" stroke-width="8"/>
+  <circle cx="268" cy="396" r="24" fill="#181818" stroke="#7d8c99" stroke-width="8"/>
+</svg>
